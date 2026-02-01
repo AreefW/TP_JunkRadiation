@@ -439,7 +439,7 @@ void TwoPunctures::Interpolate(const double *pos, double *Q) const
        Before the bulk --i.e., here-- we swap all x and z tensor
        components, and after the code --i.e., at the end of this
        main loop-- we swap everything back.  */
-    
+
     // Store original momentum values
     double P_plus_x = par_P_plus[0];
     double P_plus_z = par_P_plus[2];
@@ -450,7 +450,6 @@ void TwoPunctures::Interpolate(const double *pos, double *Q) const
     double S_minus_x = par_S_minus[0];
     double S_minus_z = par_S_minus[2];
 
-
     if (swap_xz)
     {
         /* Swap the x and z coordinates */
@@ -458,15 +457,14 @@ void TwoPunctures::Interpolate(const double *pos, double *Q) const
 
         /* Also need to swap momentum and spin components */
         // Temporarily modify the class members for this calculation
-        const_cast<TwoPunctures*>(this)->par_P_plus[0] = P_plus_z;
-        const_cast<TwoPunctures*>(this)->par_P_plus[2] = P_plus_x;
-        const_cast<TwoPunctures*>(this)->par_P_minus[0] = P_minus_z;
-        const_cast<TwoPunctures*>(this)->par_P_minus[2] = P_minus_x;
-        const_cast<TwoPunctures*>(this)->par_S_plus[0] = S_plus_z;
-        const_cast<TwoPunctures*>(this)->par_S_plus[2] = S_plus_x;
-        const_cast<TwoPunctures*>(this)->par_S_minus[0] = S_minus_z;
-        const_cast<TwoPunctures*>(this)->par_S_minus[2] = S_minus_x;
-
+        const_cast<TwoPunctures *>(this)->par_P_plus[0] = P_plus_z;
+        const_cast<TwoPunctures *>(this)->par_P_plus[2] = P_plus_x;
+        const_cast<TwoPunctures *>(this)->par_P_minus[0] = P_minus_z;
+        const_cast<TwoPunctures *>(this)->par_P_minus[2] = P_minus_x;
+        const_cast<TwoPunctures *>(this)->par_S_plus[0] = S_plus_z;
+        const_cast<TwoPunctures *>(this)->par_S_plus[2] = S_plus_x;
+        const_cast<TwoPunctures *>(this)->par_S_minus[0] = S_minus_z;
+        const_cast<TwoPunctures *>(this)->par_S_minus[2] = S_minus_x;
     }
 
     double r_plus = sqrt(pow(xx - par_b, 2) + pow(yy, 2) + pow(zz, 2));
@@ -674,15 +672,15 @@ void TwoPunctures::Interpolate(const double *pos, double *Q) const
             /// SWAP (psixy[ind], psiyz[ind]);
         }
 
-        const_cast<TwoPunctures*>(this)->par_P_plus[0] = P_plus_x;
-        const_cast<TwoPunctures*>(this)->par_P_plus[2] = P_plus_z;
-        const_cast<TwoPunctures*>(this)->par_P_minus[0] = P_minus_x;
-        const_cast<TwoPunctures*>(this)->par_P_minus[2] = P_minus_z;
-        const_cast<TwoPunctures*>(this)->par_S_plus[0] = S_plus_x;
-        const_cast<TwoPunctures*>(this)->par_S_plus[2] = S_plus_z;
-        const_cast<TwoPunctures*>(this)->par_S_minus[0] = S_minus_x;
-        const_cast<TwoPunctures*>(this)->par_S_minus[2] = S_minus_z;
-        
+        const_cast<TwoPunctures *>(this)->par_P_plus[0] = P_plus_x;
+        const_cast<TwoPunctures *>(this)->par_P_plus[2] = P_plus_z;
+        const_cast<TwoPunctures *>(this)->par_P_minus[0] = P_minus_x;
+        const_cast<TwoPunctures *>(this)->par_P_minus[2] = P_minus_z;
+        const_cast<TwoPunctures *>(this)->par_S_plus[0] = S_plus_x;
+        const_cast<TwoPunctures *>(this)->par_S_plus[2] = S_plus_z;
+        const_cast<TwoPunctures *>(this)->par_S_minus[0] = S_minus_x;
+        const_cast<TwoPunctures *>(this)->par_S_minus[2] = S_minus_z;
+
         /* Swap tensor components as before */
 
         SWAP(Q[g11], Q[g33]);

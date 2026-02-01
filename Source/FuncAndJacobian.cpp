@@ -386,7 +386,7 @@ void TwoPunctures::J_times_dv(int nvar, int n1, int n2, int n3, derivs dv,
     Derivatives_AB3(nvar, n1, n2, n3, dv);
 
 #pragma omp parallel for private(values, dU, U, i, j, k, al, A, be, B, phi, X, \
-                                 R, x, r, y, z, Am1, ivar, indx)               \
+                                     R, x, r, y, z, Am1, ivar, indx)           \
     schedule(dynamic)
     for (i = 0; i < n1; i++)
     {
